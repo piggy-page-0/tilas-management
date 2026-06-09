@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.mapper.DutyMapper">
+<!--    <update id="update">-->
+<!--        update duty-->
+<!--        <set>-->
+<!--            <if test="dutyDate != null">-->
+<!--                duty_date = #{dutyDate},-->
+<!--            </if>-->
+<!--            <if test="studentId != null">-->
+<!--                student_id = #{studentId},-->
+<!--            </if>-->
+<!--            <if test="dutyDay != null">-->
+<!--                duty_day = #{dutyDay},-->
+<!--            </if>-->
+<!--            <if test="clazzId != null">-->
+<!--                clazz_id = #{clazzId},-->
+<!--            </if>-->
+<!--            update_time = now()-->
+<!--        </set>-->
+<!--        where id = #{id}-->
+<!--    </update>-->
+
+    <delete id="deleteByIds">
+        delete from duty
+        <where>
+            <!-- 非空校验：避免 ids 为空时生成非法 SQL -->
+            <if test="ids != null and ids.length > 0">
+                id in
+                <foreach collection="ids" item="id" open="(" separator="," close=")">
+                    #{id}
+                </foreach>
+            </if>
+        </where>
+    </delete>
+
+    <select id="selectByCondition" resultType="com.example.pojo.DutyVO">
+        SELECT
+        d.id,
+        d.duty_date,
+        d.student_id,
+        d.duty_day,
+        d.clazz_id,
+        s.name AS stu_name,
+        s.no AS stu_no,
+        c.name AS clazz_name,
+        d.create_time,
+        d.update_time
+        FROM duty d
+        LEFT JOIN student s ON d.student_id = s.id
+        LEFT JOIN clazz c ON d.clazz_id = c.id
+        <where>
+            <if test="studentName != null and studentName != ''">
+                AND s.name LIKE CONCAT('%', #{studentName}, '%')
+            </if>
+            <if test="clazzId != null">
+                AND d.clazz_id = #{clazzId}
+            </if>
+            <if test="dutyDate != null">
+                AND d.duty_date = #{dutyDate}
+            </if>
+        </where>
+        ORDER BY d.duty_date DESC, d.id DESC
+    </select>
+
+    <select id="selectById" resultType="com.example.pojo.DutyVO">
+        SELECT
+            d.id,
+            d.duty_date,
+            d.student_id,
+            d.duty_day,
+            d.clazz_id,
+            s.name AS stu_name,
+            s.no AS stu_no,
+            c.name AS clazz_name,
+            d.create_time,
+            d.update_time
+        FROM duty d
+                 LEFT JOIN student s ON d.student_id = s.id
+                 LEFT JOIN clazz c ON d.clazz_id = c.id
+        WHERE d.id = #{id}
+    </select>
+</mapper>
