@@ -59,4 +59,6 @@ public class StudentServiceImpl extends ServiceImpl<StudentMapper, Student> impl
     public void violationHandle(Integer id, Integer score) {
         studentMapper.updateScoreById(id,score);
     }
+
+
 }

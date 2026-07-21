@@ -1,183 +1,64 @@
 package com.example.pojo;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
-import lombok.AllArgsConstructor;
+import com.baomidou.mybatisplus.annotation.*;
 import lombok.Data;
-import lombok.NoArgsConstructor;
-
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+/**
+ * 学员表
+ */
+@Data
 @TableName("student")
 public class Student {
+
     @TableId(type = IdType.AUTO)
-    private Integer id; //ID
-    private String name; //姓名
-    private String no; //学号
-    private Integer gender; //性别 , 1: 男 , 2 : 女
-    private String phone; //手机号
-    private String idCard; //身份证号
-    private Integer isCollege; //是否来自于院校, 1: 是, 0: 否
-    private String address; //联系地址
-    private Integer degree; //最高学历, 1: 初中, 2: 高中 , 3: 大专 , 4: 本科 , 5: 硕士 , 6: 博士
-    private LocalDate graduationDate; //毕业时间
-    private Integer clazzId; //班级ID
-    private Short violationCount; //违纪次数
-    private Short violationScore; //违纪扣分
-    private LocalDateTime createTime; //创建时间
-    private LocalDateTime updateTime; //修改时间
+    private Integer id;
 
-    private String clazzName;//班级名称
+    /** 姓名 */
+    private String name;
 
-    public Integer getId() {
-        return id;
-    }
+    /** 学号 */
+    private String no;
 
-    public void setId(Integer id) {
-        this.id = id;
-    }
+    /** 登录密码 */
+    private String password;
 
-    public String getName() {
-        return name;
-    }
+    /** 性别: 1-男, 2-女 */
+    private Integer gender;
 
-    public void setName(String name) {
-        this.name = name;
-    }
+    /** 手机号 */
+    private String phone;
 
-    public String getNo() {
-        return no;
-    }
+    /** 身份证号 */
+    private String idCard;
 
-    public void setNo(String no) {
-        this.no = no;
-    }
+    /** 是否来自于院校: 1-是, 0-否 */
+    private Integer isCollege;
 
-    public Integer getGender() {
-        return gender;
-    }
+    /** 联系地址 */
+    private String address;
 
-    public void setGender(Integer gender) {
-        this.gender = gender;
-    }
+    /** 最高学历: 1-初中, 2-高中, 3-大专, 4-本科, 5-硕士, 6-博士 */
+    private Integer degree;
 
-    public String getPhone() {
-        return phone;
-    }
+    /** 毕业时间 */
+    private LocalDate graduationDate;
 
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
+    /** 班级ID */
+    private Integer clazzId;
 
-    public String getIdCard() {
-        return idCard;
-    }
+    /** 违纪次数 */
+    private Integer violationCount;
 
-    public void setIdCard(String idCard) {
-        this.idCard = idCard;
-    }
+    /** 违纪扣分 */
+    private Integer violationScore;
 
-    public Integer getIsCollege() {
-        return isCollege;
-    }
+    /** 创建时间 */
+    @TableField(fill = FieldFill.INSERT)
+    private LocalDateTime createTime;
 
-    public void setIsCollege(Integer isCollege) {
-        this.isCollege = isCollege;
-    }
-
-    public String getAddress() {
-        return address;
-    }
-
-    public void setAddress(String address) {
-        this.address = address;
-    }
-
-    public Integer getDegree() {
-        return degree;
-    }
-
-    public void setDegree(Integer degree) {
-        this.degree = degree;
-    }
-
-    public LocalDate getGraduationDate() {
-        return graduationDate;
-    }
-
-    public void setGraduationDate(LocalDate graduationDate) {
-        this.graduationDate = graduationDate;
-    }
-
-    public Integer getClazzId() {
-        return clazzId;
-    }
-
-    public void setClazzId(Integer clazzId) {
-        this.clazzId = clazzId;
-    }
-
-    public Short getViolationCount() {
-        return violationCount;
-    }
-
-    public void setViolationCount(Short violationCount) {
-        this.violationCount = violationCount;
-    }
-
-    public Short getViolationScore() {
-        return violationScore;
-    }
-
-    public void setViolationScore(Short violationScore) {
-        this.violationScore = violationScore;
-    }
-
-    public LocalDateTime getCreateTime() {
-        return createTime;
-    }
-
-    public void setCreateTime(LocalDateTime createTime) {
-        this.createTime = createTime;
-    }
-
-    public LocalDateTime getUpdateTime() {
-        return updateTime;
-    }
-
-    public void setUpdateTime(LocalDateTime updateTime) {
-        this.updateTime = updateTime;
-    }
-
-    public String getClazzName() {
-        return clazzName;
-    }
-
-    public void setClazzName(String clazzName) {
-        this.clazzName = clazzName;
-    }
-
-    public Student(Integer id, String name, String no, Integer gender, String phone, String idCard, Integer isCollege, String address, Integer degree, LocalDate graduationDate, Integer clazzId, Short violationCount, Short violationScore, LocalDateTime createTime, LocalDateTime updateTime, String clazzName) {
-        this.id = id;
-        this.name = name;
-        this.no = no;
-        this.gender = gender;
-        this.phone = phone;
-        this.idCard = idCard;
-        this.isCollege = isCollege;
-        this.address = address;
-        this.degree = degree;
-        this.graduationDate = graduationDate;
-        this.clazzId = clazzId;
-        this.violationCount = violationCount;
-        this.violationScore = violationScore;
-        this.createTime = createTime;
-        this.updateTime = updateTime;
-        this.clazzName = clazzName;
-    }
-
-    public Student() {
-    }
+    /** 修改时间 */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
+    private LocalDateTime updateTime;
 }
